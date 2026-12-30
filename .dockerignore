@@ -1,0 +1,27 @@
+# Clés et données : jamais dans l'image
+**/.env
+**/.env.*
+.streamlit
+data
+
+# Fichiers reconstruits dans l'image
+**/node_modules
+**/dist
+**/target
+**/__pycache__
+**/*.tsbuildinfo
+.venv
+.pytest_cache
+
+# Inutiles au site
+.git
+backend
+docs
+evaluation
+livrables
+frontend
+outils
+scripts
+static
+tests
+server/tests

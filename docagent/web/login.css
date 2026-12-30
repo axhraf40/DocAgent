@@ -1,0 +1,61 @@
+/* Connexion et création de compte : le formulaire à gauche, à droite un exemple de réponse et sa page. */
+@font-face { font-family: "IBM Plex Sans"; src: url("/app/static/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/app/static/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --ink: #171717; --ink-2: #525252; --ink-3: #6b6b6b; --line: rgba(23, 23, 23, 0.1); --desk: #e9e9ea;
+  --paper: #ffffff; --accent: #1b5e43; --accent-soft: #e8efeb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #fafafa; color: var(--ink); font: 400 15px/24px "IBM Plex Sans", sans-serif; }
+a { color: var(--accent); font-weight: 500; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { flex: none; height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); font-size: 14px; }
+header img { display: block; height: 24px; }
+main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.form { padding: 32px; display: flex; align-items: center; justify-content: center; }
+.form > div { width: 100%; max-width: 360px; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 500; margin: 0 0 8px; }
+.intro { margin: 0 0 16px; color: var(--ink-2); }
+label { display: block; margin: 16px 0 0; font-size: 13px; line-height: 20px; }
+input { display: block; width: 100%; height: 40px; margin-top: 4px; padding: 0 12px; border: 1px solid #c9c9cb; border-radius: 8px; background: var(--paper); color: inherit; font: inherit; }
+input:focus-visible { outline-offset: 0; }
+.hint { margin: 4px 0 0; font-size: 13px; line-height: 20px; color: var(--ink-3); }
+.form button { width: 100%; height: 40px; margin: 16px 0; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 500 14px/20px "IBM Plex Sans", sans-serif; cursor: pointer; }
+.form button:hover { background: #164d37; }
+.error { margin: 0 0 16px; padding: 8px 12px; border-radius: 8px; background: #fbeceb; color: #8c1d18; font-size: 14px; line-height: 20px; }
+.switch { margin: 0; font-size: 14px; }
+.google { min-height: 40px; color-scheme: light; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.or { display: flex; align-items: center; gap: 12px; margin-top: 16px; color: var(--ink-3); font-size: 13px; line-height: 20px; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+
+/* Exemple */
+.example { padding: 32px; display: flex; align-items: center; justify-content: center; background: var(--desk); }
+.example > div { width: 100%; max-width: 520px; }
+.example p { margin: 0; line-height: 24px; }
+.example .ask { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
+.example .ref {
+  display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 2px 4px 4px 2px; background: var(--paper); color: var(--accent); font-size: 13px; line-height: 20px; font-weight: 500;
+}
+.example .tab {
+  width: max-content; margin-top: 32px; padding: 6px 12px; border-radius: 6px 6px 0 0;
+  background: var(--accent); color: #fff; font-size: 13px; line-height: 20px; font-weight: 500;
+}
+.example .page { background: var(--paper); padding: 32px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06); }
+.example h3 { font-size: 17px; line-height: 24px; font-weight: 500; margin: 0 0 16px; padding: 0; }
+.example table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.example th { font-weight: 400; color: var(--ink-2); text-align: left; }
+.example th, .example td { padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); }
+.example thead th:not(:first-child), .example td { width: 64px; text-align: right; }
+.example .quote { margin-top: 24px; font-size: 14px; }
+.example mark { background: var(--accent-soft); color: inherit; padding: 2px 0; }
+.example .source { margin-top: 16px; font-size: 13px; line-height: 20px; color: var(--ink-3); }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; }
+  .form { padding: 32px 16px; }
+  .example { padding: 24px 16px 32px; }
+  .example .page { padding: 20px 16px; }
+  .example thead th:not(:first-child), .example td { width: 52px; }
+}

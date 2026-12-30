@@ -1,0 +1,8 @@
+/* Menu du modèle : les cercles de Streamlit sont presque invisibles sur ce fond */
+[class*="_model_list"] { max-width: 320px; }
+[class*="_model_list"] [data-testid="stRadioOption"]:not([data-selected="true"]) > div > div:first-child {
+  box-shadow: inset 0 0 0 1px var(--ink-3); border-color: transparent;
+}
+/* Le filtre et le modèle restent côte à côte, « Nouvelle conversation » va à droite */
+.st-key-tools { justify-content: flex-start; column-gap: 24px; row-gap: 0; }
+.st-key-tools > .st-key-reset, .st-key-tools > :has(> .st-key-reset) { margin-left: auto; }

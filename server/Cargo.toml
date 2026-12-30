@@ -1,0 +1,53 @@
+[package]
+name = "docagent-site"
+version = "0.1.0"
+edition = "2024"
+description = "Site DocAgent : pages, comptes, sécurité, historique et API. L'assistant LangGraph reste en Python."
+
+[dependencies]
+anyhow = "1"
+async-stream = "0.3"
+axum = { version = "0.8", features = ["multipart"] }
+base64 = "0.22"
+bytes = "1"
+chacha20poly1305 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+flate2 = "1" # moteur de zip, en Rust pur
+futures = "0.3"
+hex = "0.4"
+jsonwebtoken = { version = "9", default-features = false }
+mime_guess = "2"
+rand = "0.9"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+rusqlite = { version = "0.37", features = ["bundled", "functions"] }
+rust-embed = { version = "8", features = ["mime-guess"] }
+scrypt = { version = "0.11", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_norway = "0.9"
+sha2 = "0.10"
+similar = "3"
+subtle = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower-http = { version = "0.6", features = ["trace", "limit", "compression-gzip"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-normalization = "0.1"
+url = "2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["full", "test-util"] }
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+
+# Le calcul d'un mot de passe est très lent sans optimisation, même pour les tests.
+[profile.dev.package]
+scrypt = { opt-level = 3 }
+salsa20 = { opt-level = 3 }

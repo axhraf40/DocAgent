@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Clés et données locales
+.env
+/data/
+backend/.env
+backend/data/
+.streamlit/secrets.toml*
+
+# Prototype React
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Interface et site en Rust
+site/node_modules/
+site/dist/
+server/target/
+
+# Clés et bases, où qu'elles soient
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.sqlite*
+*gemini*.txt
+*openrouter*.txt
+*nvidia*.txt
+data-sauvegarde-*/

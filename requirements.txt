@@ -1,0 +1,8 @@
+-r requirements-site.txt
+# Ancienne interface Streamlit
+streamlit>=1.69,<2
+google-auth>=2.40,<3
+requests>=2.32,<3
+secure>=2.0.2,<3
+# Tests
+pytest>=9.2,<10

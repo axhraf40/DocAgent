@@ -1,0 +1,24 @@
+/* Vue Historique : une liste lisible d'un trait, le titre ouvre la conversation */
+.st-key-history_tools { margin: 8px 0; }
+[class*="st-key-period_"] { margin-top: 16px; }
+[class*="st-key-period_"] .stHeading > div { margin: 0; } /* Streamlit y met une marge négative */
+[class*="st-key-period_"] h3 { font-size: 13px; line-height: 20px; color: var(--ink-3); padding: 0 0 8px; }
+[class*="st-key-conv_"]:not([class*="conv_about_"], [class*="conv_actions_"]) {
+  border-top: 1px solid var(--line); padding: 12px 0; flex-wrap: nowrap;
+}
+[class*="st-key-conv_about_"] { min-width: 0; }
+[class*="st-key-conv_about_"] .stButton, [class*="st-key-conv_about_"] .stButton button { width: 100%; justify-content: flex-start; }
+[class*="st-key-conv_about_"] .stButton button { color: var(--ink); min-height: 28px; padding: 0; }
+[class*="st-key-conv_about_"] .stButton button > div { justify-content: flex-start; width: 100%; }
+[class*="st-key-conv_about_"] .stButton button p { font-size: 15px; line-height: 24px; font-weight: 500; text-align: left; }
+[class*="st-key-conv_about_"] [data-testid="stCaptionContainer"] p { font-variant-numeric: tabular-nums; }
+[class*="st-key-conv_actions_"] { flex: 0 0 auto; }
+
+/* Document cité mais supprimé */
+.st-key-removed .stMarkdown p { overflow-wrap: anywhere; }
+.st-key-viewer .st-key-removed { background: var(--paper); padding: 24px; }
+
+@media (max-width: 800px) {
+  [class*="st-key-conv_"]:not([class*="conv_about_"], [class*="conv_actions_"]) { flex-wrap: wrap; gap: 0; }
+  [class*="st-key-conv_"] > :has(> [class*="st-key-conv_about_"]) { flex: 1 1 100%; }
+}

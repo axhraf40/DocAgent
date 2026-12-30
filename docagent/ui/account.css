@@ -1,0 +1,28 @@
+/* Visiteur sans compte */
+.st-key-guest_end { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.st-key-guest_end p { max-width: 52ch; }
+
+/* Menu du compte, dans la barre du haut */
+[data-testid="stLayoutWrapper"]:has(> .st-key-account) { position: fixed; top: 12px; right: 24px; width: auto; z-index: 1000000; }
+.st-key-account { width: auto; }
+.st-key-account button[kind="tertiary"] { padding: 4px 0; min-height: 32px; max-width: 200px; }
+.st-key-account button[kind="tertiary"] > div, .st-key-account button[kind="tertiary"] > div > * { min-width: 0; max-width: 100%; }
+.st-key-account button[kind="tertiary"] [data-testid="stMarkdownContainer"] { min-width: 0; }
+.st-key-account button[kind="tertiary"] p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-key-account_details .stText { font-size: 14px; line-height: 20px; color: var(--ink-2); overflow-wrap: anywhere; }
+.st-key-account_details .stElementContainer:first-child .stText { color: var(--ink); font-weight: 500; }
+
+.st-key-account a { display: inline-flex; padding: 6px 0; color: var(--ink-2); font-size: 14px; line-height: 20px; text-decoration: none; }
+.st-key-account a:hover { color: var(--accent); }
+
+/* Liens vers les pages de connexion, qui sont servies en dehors de Streamlit */
+.stElementContainer:has(> .stHtml .link) { display: block; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links .link { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 20px; text-decoration: none; }
+.links .link.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.links .link:hover { border-color: var(--accent); }
+
+@media (max-width: 800px) {
+  [data-testid="stLayoutWrapper"]:has(> .st-key-account) { right: 12px; }
+  .st-key-account button[kind="tertiary"] { max-width: 140px; }
+}

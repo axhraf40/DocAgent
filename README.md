@@ -189,8 +189,6 @@ N'écrivez aucune donnée de patient dans une question ou un document : les page
 
 ## Auteurs et crédits
 
-BOUHMALA ACHRAF et LAMSSALEM MOHAMMED NIZAR, encadrés par Mr BARBARA IDRISS. EMSI Rabat, année universitaire 2026-2027.
+BOUHMALA ACHRAF et LAMSSALEM MOHAMMED NIZAR, EMSI Rabat, année universitaire 2026-2027.
 
-- L'interface vient de [NexusRAG](https://github.com/LeDat98/NexusRAG), de Le Duc Dat, sous licence MIT : voir [`site/THIRD_PARTY.md`](site/THIRD_PARTY.md).
 - Les documents du corpus appartiennent à la Haute Autorité de santé (www.has-sante.fr) et sont repris sans modification.
-- Musique de la vidéo : Sascha Ende, ende.app (CC BY 4.0).
